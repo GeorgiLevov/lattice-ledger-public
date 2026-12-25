@@ -1,4 +1,4 @@
-# Inkwell
+# Lattice Ledger
 
 A private notebook for pages, folders, and agents.
 
@@ -6,7 +6,7 @@ Live: https://inkwell.flint-plane.workers.dev
 
 ## What it is
 
-Inkwell is a single-user web notebook. You write in a block editor that feels close to Notion. Agents can read and write your pages over a REST API or MCP.
+Lattice Ledger is a single-user web notebook. You write in a block editor that feels close to Notion. Agents can read and write your pages over a REST API or MCP.
 
 It runs on Cloudflare Workers, D1, and R2. There is one account. You sign in with a password.
 
