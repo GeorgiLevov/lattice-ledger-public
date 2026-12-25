@@ -2,7 +2,7 @@
 
 A private notebook for pages, folders, and agents.
 
-Live: https://inkwell.flint-plane.workers.dev
+Live: https://lattice-ledger.flint-plane.workers.dev
 
 ## What it is
 
@@ -24,7 +24,7 @@ Callouts, toggles, and columns survive Markdown round-trips. An agent that reads
 
 Generate an API key in Settings. Use it with the REST API or as an MCP server.
 
-- REST: `https://inkwell.flint-plane.workers.dev/api`
+- REST: `https://lattice-ledger.flint-plane.workers.dev/api`
 - MCP: same origin, requires the API key
 
 Uploads go to R2 (8 MB limit). Existing files stored in D1 remain readable.
