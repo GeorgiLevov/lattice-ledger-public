@@ -1,46 +1,34 @@
 # Inkwell
 
-Inkwell is a private notebook for pages, folders, and agents.
+A private notebook for pages, folders, and agents.
 
-**Live site:** https://inkwell.flint-plane.workers.dev
+Live: https://inkwell.flint-plane.workers.dev
 
-## Sign in
+## What it is
 
-Open the live site and sign in with the workspace password. Inkwell uses a single password for the whole notebook.
+Inkwell is a single-user web notebook. You write in a block editor that feels close to Notion. Agents can read and write your pages over a REST API or MCP.
 
-## Write
+It runs on Cloudflare Workers, D1, and R2. There is one account. You sign in with a password.
 
-Create a page from the sidebar and start typing. Type `/` to open the slash menu and insert a heading, list, table, image, callout, or another block.
+## Writing
 
-Search with `Ctrl/Cmd + K`. Search matches word prefixes, so `Welc` finds `Welcome`.
+- Block editor with slash menu (bold, italic, lists, quotes, code, callouts, tables, columns, toggles, dividers)
+- Folders and page links
+- Local undo/redo and recent page history
+- Autosave
+- Prefix search
 
-## Connect an agent
+Callouts, toggles, and columns survive Markdown round-trips. An agent that reads a page as Markdown and writes it back keeps the rich blocks.
 
-1. Sign in and open **Settings**.
-2. Create an API key. The key is shown once, so copy it then.
-3. Paste the MCP config into your client, or send the key on REST requests.
+## Agents
 
-MCP config:
+Generate an API key in Settings. Use it with the REST API or as an MCP server.
 
-```json
-{
-  "mcpServers": {
-    "inkwell": {
-      "url": "https://inkwell.flint-plane.workers.dev/mcp",
-      "headers": {
-        "Authorization": "Bearer YOUR_API_KEY"
-      }
-    }
-  }
-}
-```
+- REST: `https://inkwell.flint-plane.workers.dev/api`
+- MCP: same origin, requires the API key
 
-REST example:
+Uploads go to R2 (8 MB limit). Existing files stored in D1 remain readable.
 
-```bash
-curl -H "Authorization: Bearer YOUR_API_KEY" "https://inkwell.flint-plane.workers.dev/api/search?q=Welc"
-```
+## Status
 
-## About this repository
-
-This is the public mirror and demo page for Inkwell. The full source is private.
+Single-user. The source is private. This repo is the public-facing page.
