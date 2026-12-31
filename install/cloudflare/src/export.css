@@ -1,0 +1,19 @@
+.export-dialog {
+  width: min(420px, 100%);
+  padding: 12px 20px 22px;
+  font-size: .9rem;
+}
+.export-dialog header, .export-action { display: flex; align-items: center; gap: 9px; }
+.export-dialog header { justify-content: space-between; }
+.export-dialog .export-title {
+  margin: -6px 0 0;
+  font-family: var(--heading);
+  font-size: 1rem;
+  max-height: 4.6em;
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+.export-action { width: 100%; justify-content: center; min-height: 44px; padding: .55rem; }
+.export-action.ghost { border: 1px solid var(--line-strong); }
+.export-action.ghost:hover { background: var(--neutral); }
+.export-dialog .hint { font-size: .81rem; margin-top: 6px; }

@@ -1,0 +1,16 @@
+.recovery pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 25dvh;
+  overflow: auto;
+  user-select: text;
+  color: inherit;
+  font: inherit;
+}
+.recovery, .version-list { overflow: auto; max-height: 85dvh; }
+.draft-actions, .recovery form, .version-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; }
+.version-list article { border-block-end: 1px solid var(--line); padding: 12px 0; overflow-wrap: anywhere; }
+.version-list { max-height: 55dvh; }
+.page-banner { overflow-wrap: anywhere; }
+.recovery-banner { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-block: 4px; }
+.recovery-banner button { min-height: 32px; }

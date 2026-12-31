@@ -1,0 +1,70 @@
+{
+  "name": "lattice-ledger",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A single-user, Notion-style block editor with a REST API and MCP server.",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -k -n web,worker \"npm:dev:web\" \"npm:dev:worker\"",
+    "dev:web": "vite",
+    "dev:worker": "wrangler d1 migrations apply DB --local && wrangler dev --port 8787",
+    "build": "tsc -p tsconfig.app.json --noEmit && tsc -p tsconfig.worker.json --noEmit && vite build",
+    "preview": "npm run build && wrangler d1 migrations apply DB --local && wrangler dev --port 8787",
+    "deploy": "npm run build && wrangler deploy",
+    "db:migrate:local": "wrangler d1 migrations apply DB --local",
+    "db:migrate:remote": "wrangler d1 migrations apply DB --remote",
+    "types": "wrangler types",
+    "typecheck": "tsc -p tsconfig.app.json --noEmit && tsc -p tsconfig.worker.json --noEmit",
+    "lint": "oxlint src worker test",
+    "test": "vitest run",
+    "test:e2e": "playwright test"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@blocknote/code-block": "^0.59.0",
+    "@blocknote/core": "^0.59.0",
+    "@blocknote/mantine": "^0.59.0",
+    "@blocknote/react": "^0.59.0",
+    "@cloudflare/workers-oauth-provider": "1.5.0",
+    "@mantine/core": "^9.9.2",
+    "@mantine/hooks": "^9.9.2",
+    "@modelcontextprotocol/server": "^2.4.0",
+    "agents": "^0.38.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-feather": "^2.0.10",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261217.1",
+    "@playwright/test": "^1.66.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "axe-core": "^4.14.1",
+    "concurrently": "^10.1.0",
+    "oxlint": "^1.99.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.177.0"
+  },
+  "cloudflare": {
+    "bindings": {
+      "SETUP_CLAIM_SECRET": {
+        "description": "Generate a random value with `openssl rand -hex 32`. The Worker keeps setup closed until this secret is set."
+      },
+      "OAUTH_KV": {
+        "description": "KV namespace for OAuth client registrations and grants."
+      },
+      "DB": {
+        "description": "D1 database for pages, folders, sessions, and search."
+      },
+      "FILES": {
+        "description": "R2 bucket for uploads. Enable R2 on the account before deploy, or remove this binding to store uploads in D1."
+      }
+    }
+  }
+}

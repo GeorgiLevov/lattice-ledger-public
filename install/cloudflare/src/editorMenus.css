@@ -1,0 +1,86 @@
+.bn-editor a[href],
+.bn-editor a[href] * {
+  cursor: pointer;
+}
+
+.bn-root.bn-mantine[data-color-scheme] {
+  --bn-background-color-menu: var(--paper);
+  --bn-text-color-menu: var(--ink);
+  --bn-background-color-hovered: var(--paper-2);
+  --bn-text-color-hovered: var(--ink);
+  --bn-background-color-tooltip: var(--paper-2);
+  --bn-text-color-tooltip: var(--ink);
+  --bn-border-color: var(--line-strong);
+  --bn-shadow-default: var(--shadow);
+  --bn-suggestion-menu-icon-color: var(--accent);
+  --bn-suggestion-menu-icon-background: transparent;
+  --bn-suggestion-menu-subtitle-color: var(--muted);
+  --bn-suggestion-menu-label-color: var(--muted);
+  --bn-side-menu-icon-color: var(--accent);
+  --bn-table-handle-icon-color: var(--accent);
+  --bn-table-handle-shadow: none;
+}
+
+.bn-root.bn-mantine .bn-menu-dropdown,
+.bn-root.bn-mantine .bn-suggestion-menu {
+  padding: 6px;
+  font: 400 .875rem/1.4 var(--sans);
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--muted) transparent;
+}
+
+.bn-root.bn-mantine .bn-menu-dropdown .mantine-Menu-label,
+.bn-root.bn-mantine .bn-suggestion-menu-label {
+  color: var(--muted);
+  font: 600 .75rem/1.5 var(--sans);
+  padding: 6px 8px;
+}
+
+.bn-root.bn-mantine .mantine-Menu-divider {
+  border-color: var(--line);
+}
+
+.bn-root.bn-mantine .bn-menu-dropdown .bn-menu-item[role="menuitem"] {
+  font: inherit;
+  padding: 6px 8px;
+  height: auto;
+  min-height: 36px;
+}
+
+.bn-root.bn-mantine .bn-menu-item:is(:focus-visible, [aria-expanded="true"]) {
+  background-color: var(--paper-2);
+}
+
+.bn-root.bn-mantine .bn-menu-item .mantine-Menu-itemSection[data-position="left"] > svg {
+  color: var(--accent);
+}
+
+.bn-root.bn-mantine .bn-suggestion-menu-item {
+  padding: 6px 8px;
+  flex-wrap: nowrap;
+}
+
+.bn-root.bn-mantine .bn-mt-suggestion-menu-item-section[data-position="left"] {
+  padding: 0;
+  margin-inline-end: 10px;
+}
+
+.bn-root.bn-mantine .bn-mt-suggestion-menu-item-body { padding: 0; }
+.bn-root.bn-mantine .bn-mt-suggestion-menu-item-title { font: 500 .875rem/1.4 var(--sans); }
+.bn-root.bn-mantine .bn-mt-suggestion-menu-item-subtitle { font: 400 .75rem/1.4 var(--sans); }
+
+.bn-root.bn-mantine .bn-side-menu-button.mantine-UnstyledButton-root {
+  border: 1px solid var(--line-strong);
+  background-color: var(--paper);
+}
+
+.bn-root.bn-mantine .bn-side-menu-button:is(:hover, :focus-visible, [aria-expanded="true"]) {
+  background-color: var(--paper-2);
+}
+
+.bn-root.bn-mantine .bn-side-menu-button svg { width: 18px; height: 18px; }
+
+@media (max-width: 899px) {
+  .bn-root.bn-mantine .bn-menu-dropdown .bn-menu-item[role="menuitem"] { min-height: 44px; }
+}

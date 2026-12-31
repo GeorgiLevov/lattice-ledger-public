@@ -1,0 +1,43 @@
+.tree .folder-row { gap: 2px; }
+.tree .folder-toggle { padding-inline: 14px 4px; }
+.tree .folder-actions {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  min-height: 44px;
+  padding: 4px;
+  color: var(--muted);
+}
+.tree .folder-actions:is(:hover, :focus-visible, [aria-expanded="true"]) { color: var(--link-ink); }
+@media (hover: hover) and (pointer: fine) and (min-width: 900px) {
+  .tree .folder-row:not(:hover,:focus-within) .folder-actions[aria-expanded="false"] { opacity: 0; }
+}
+.tree button.more-pages:hover {
+  background: color-mix(in oklch, var(--accent) 12%, transparent);
+}
+.tree .more-pages {
+  width: 100%;
+  text-align: left;
+  min-height: 44px;
+  font-size: .85rem;
+  padding-left: 16px;
+}
+.folder-picker button { overflow-wrap: anywhere; }
+.search-results [role="gridcell"] { scroll-margin-block: 3px; }
+.search-results [role="gridcell"] button {
+  width: 100%;
+  overflow-wrap: anywhere;
+  min-height: 40px;
+}
+.search-results [role="gridcell"].active button {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.search-results[role="grid"] {
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (max-width: 899px) {
+  .tree .folder-actions, .search-results [role="gridcell"] button { min-height: 44px; }
+}

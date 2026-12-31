@@ -15,10 +15,18 @@ This repository contains release notes and branding. The application is develope
 
 The archives for earlier releases were recreated here from their notes. Each entry includes the original release date. The date GitHub displays may reflect when the notes moved here.
 
+## Installation pilot
+
+A limited Cloudflare installer is in [`install/cloudflare/`](install/cloudflare/). It creates a Worker, D1 database, KV namespace, and R2 bucket in the installing account. Read the license files in that folder before you install.
+
+Pilot link:
+
+https://deploy.workers.cloudflare.com/?url=https://github.com/GeorgiLevov/lattice-ledger-public/tree/master/install/cloudflare
+
+This is not yet the supported install path. The public README does not show a Deploy button.
+
 ## Installation plans
 
-1. **Cloudflare** will be the first packaged installation, with guided setup for a new account.
+1. **Cloudflare** is in a limited pilot, with guided setup for a new account.
 2. **Docker Compose** will follow for people running a private instance on Linux or a VPS.
 3. **Self-install options** will come later, including packages for local builds and one-click installation where supported.
-
-No public installation package is available here yet.

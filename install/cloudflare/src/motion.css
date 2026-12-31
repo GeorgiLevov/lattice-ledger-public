@@ -1,0 +1,49 @@
+@media (prefers-reduced-motion: no-preference) {
+  .page-menu,
+  .folder-menu,
+  .folder-picker {
+    animation: ledger-menu-enter 80ms ease-out;
+  }
+
+  .icon-btn:active,
+  .tiny:active,
+  .doc-row:active,
+  .folder-toggle:active,
+  .search-launch:active,
+  .settings-launch:active,
+  .page-toolbar button:active,
+  .folder-menu button:active,
+  .page-menu button:active,
+  .folder-picker button:active,
+  .drawer-close:active,
+  .folder-select:active {
+    translate: 0 1px;
+  }
+
+  .bn-mantine .mantine-Menu-dropdown,
+  .bn-mantine .bn-menu-dropdown {
+    transition-duration: 80ms;
+  }
+}
+
+@keyframes ledger-menu-enter {
+  from {
+    opacity: 0.01;
+    translate: 0 2px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .folder-backdrop .folder-menu {
+    animation-name: ledger-menu-fade;
+  }
+}
+
+@keyframes ledger-menu-fade {
+  from { opacity: 0.01; }
+  to { opacity: 1; }
+}

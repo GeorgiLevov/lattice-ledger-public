@@ -1,0 +1,46 @@
+.print-page {
+  position: fixed;
+  inset: 0 auto auto -200vw;
+  visibility: hidden;
+  width: 175mm;
+  color-scheme: light;
+  background: white;
+  color: #17171f;
+  font: 400 10.5pt/1.52 var(--sans);
+  overflow-wrap: anywhere;
+}
+
+.print-page :is(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--heading);
+  line-height: 1.25;
+  margin: 1em 0 .5em;
+  break-after: avoid;
+}
+
+.print-page h1 { font-size: 22pt; margin-top: 0; }
+.print-page :is(h4, h5, h6) { font-size: 11pt; }
+.print-page p { margin: .55em 0; orphans: 2; widows: 2; }
+.print-page :is(pre, code) { font-family: var(--mono); font-size: 9.5pt; }
+.print-page :is(p, pre, code, td, th, blockquote) { white-space: pre-wrap; }
+.print-page :is(blockquote, pre) { margin: 1em 0; padding-left: 1em; border-left: 2pt solid #afb6c5; }
+.print-page a { color: #233f95; text-decoration: underline; }
+.print-page figure { margin: 1em 0; }
+.print-page img:not([hidden]) { display: block; max-width: 100%; max-height: 170mm; object-fit: contain; break-after: avoid; }
+.print-page figcaption { font-size: 9pt; margin-top: .4em; }
+.print-page .print-children { margin-left: 1em; }
+.print-page table { border-collapse: collapse; table-layout: fixed; width: 100%; margin: 1em 0; font-size: 9pt; }
+.print-page thead { display: table-header-group; }
+.print-page tr { break-inside: avoid; }
+.print-page :is(td, th) { border: .6pt solid #a8adba; padding: 4pt; vertical-align: top; text-align: left; }
+
+@media print {
+  @page { margin: 16mm; }
+  html:has(.print-page), body:has(> .print-page) {
+    height: auto;
+    color-scheme: light;
+    background: white;
+    overflow: visible;
+  }
+  body:has(> .print-page) > :not(.print-page) { display: none !important; }
+  .print-page { position: static; visibility: visible; width: auto; }
+}

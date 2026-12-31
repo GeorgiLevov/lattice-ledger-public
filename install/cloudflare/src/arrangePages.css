@@ -1,0 +1,28 @@
+.modal-backdrop.arrange-backdrop {
+  place-items: center;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  padding: 12px;
+  z-index: 50;
+}
+
+.modal.arrange-pages {
+  width: min(440px, 100%);
+  max-height: 100%;
+  padding: clamp(14px, 4vw, 20px);
+  font: 400 .9375rem/1.4 var(--sans);
+  overscroll-behavior: contain;
+}
+
+.arrange-pages header p {
+  color: var(--muted);
+  margin: 4px 0 0;
+  overflow-wrap: anywhere;
+  max-height: 4.2em;
+  overflow-y: auto;
+}
+
+.arrange-pages label { display: grid; gap: 6px; grid-template-columns: minmax(0, 1fr); }
+.arrange-pages select { min-width: 0; text-overflow: ellipsis; }
+.arrange-pages footer { display: flex; justify-content: end; gap: 8px; }
+.arrange-pages button { min-height: 44px; }
+.arrange-pages button.ghost:hover { background: var(--paper-2); }

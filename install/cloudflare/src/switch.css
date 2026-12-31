@@ -1,0 +1,59 @@
+.save-recovery-stack {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  z-index: 6;
+  display: grid;
+  gap: 8px;
+  max-width: min(28rem, calc(100% - 32px));
+  max-height: min(40vh, 18rem);
+  overflow: auto;
+}
+.background-save-notice {
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.08);
+}
+.background-save-notice-row + .background-save-notice-row,
+.background-save-notice-more {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+.background-save-notice p {
+  margin: 0 0 8px;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+.background-save-notice-more {
+  margin-bottom: 0;
+  -webkit-line-clamp: unset;
+  line-clamp: unset;
+  display: block;
+}
+.background-save-notice-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.background-save-notice-actions .ghost {
+  border: 1px solid var(--line-strong);
+}
+.editor-shell[inert] .bn-editor,
+.editor-shell .bn-editor[contenteditable="false"],
+.editor-shell .ProseMirror[contenteditable="false"] {
+  opacity: 1;
+  -webkit-text-fill-color: currentColor;
+}
+.main-pane {
+  position: relative;
+}
+.doc-row.pending {
+  background: var(--paper-2);
+}

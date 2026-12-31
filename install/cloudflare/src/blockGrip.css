@@ -1,0 +1,17 @@
+/* Keep nested color choices outside the scrolling actions. BlockNote sets an
+   inline max-height from the space available beside the selected block. */
+.bn-root.bn-mantine .bn-drag-handle-menu {
+  display: flex;
+  flex-direction: column;
+  overflow: visible;
+}
+
+.block-menu-actions {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+.bn-root.bn-mantine .bn-drag-handle-menu > .bn-menu-item {
+  flex-shrink: 0;
+}

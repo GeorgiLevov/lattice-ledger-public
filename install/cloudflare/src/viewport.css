@@ -1,0 +1,10 @@
+.editor-shell {
+  overflow-anchor: none;
+  scrollbar-gutter: stable;
+}
+
+.editor-shell img,
+.editor-shell .bn-visual-media {
+  max-width: 100%;
+  height: auto;
+}

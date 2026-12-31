@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.wrangler/
+.dev.vars
+.env
+.env.*
+*.log
+.DS_Store
+.vite/
+.tmp-wrangler-config/
+.audit/
+cookies.txt
+*.tmp.json
+coverage/
+playwright-report/
+test-results/
+blob-report/
