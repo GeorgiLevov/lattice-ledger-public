@@ -4,11 +4,9 @@ Lattice Ledger is a private, single-user writing workspace. This tree is a stand
 
 ## Deploy to Cloudflare
 
-Pilot install link:
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/GeorgiLevov/lattice-ledger-public/tree/master/install/cloudflare)
 
-https://deploy.workers.cloudflare.com/?url=https://github.com/GeorgiLevov/lattice-ledger-public/tree/master/install/cloudflare
-
-This is a limited pilot. Provider-side provisioning from a fresh account is still being checked.
+Provider-side provisioning from a fresh account is unverified in this tree. Treat a Deploy button as a prepared link, not a proven one-click path.
 
 Read `LICENSE`, `NOTICE`, `THIRD_PARTY.md`, and `SOURCE.md` before you install. Lattice Ledger is proprietary software with free redistribution.
 
@@ -76,19 +74,29 @@ Point MCP clients at `https://YOUR_WORKER_HOST/mcp`. Use an API key from Setting
 
 Local `wrangler dev` keeps working on localhost.
 
+## Version pin
+
+`VERSION` and `PIN` name the packaged release. They must match. `DIGEST` is the SHA-256 of every packaged file except `DIGEST` itself. There is no background updater. You choose when to apply a later tree.
+
 ## Upgrade
 
-1. Export a backup before you change the Worker.
+Target release: the `PIN` in the new tree.
+
+This package applies schema migrations `0001` through `0008` on first request. A later package may add migrations. Keep the owner Worker name, D1 database, KV namespace, R2 bucket, secrets, and hostname. Replace only the runtime files named by the new pin.
+
+1. Export a backup before you change the Worker. Confirm the download finished and the zip opens.
 
 ```bash
 npx wrangler d1 export lattice-ledger-install-db --remote --output backup.sql
 ```
 
-If the `FILES` binding is present, copy the R2 objects as well. Keep the backup files off the Worker.
+Use `--remote`. A local Miniflare export cannot dump the search virtual tables. If the `FILES` binding is present, copy the R2 objects as well. Keep the backup files off the Worker. In the app, **Settings → Notebook backup** can export a second copy.
 
-2. Unpack or pull the new template revision into a clean directory. Keep your local `wrangler.jsonc` resource IDs.
-3. Run `npm ci` and `npm run deploy`.
-4. Confirm `/api/health` and sign in.
+2. If you do not want the update, stop here. The current Worker keeps running.
+3. Unpack or pull the new template revision into a clean directory. If the download or copy stops, discard that directory and start again. Keep your local `wrangler.jsonc` resource IDs.
+4. Confirm `PIN` matches the release you intend to install. Recompute `DIGEST` and refuse the tree if it does not match.
+5. Run `npm ci` and `npm run deploy`.
+6. Confirm `/api/health` and sign in. Existing page links, search, attachments, API keys, and manual page order should still work.
 
 Keep `SETUP_MODE` set to `claim`. Keep the `SETUP_CLAIM_SECRET` secret in place. After the owner password exists, the claim is unused.
 
@@ -107,13 +115,13 @@ npx wrangler d1 execute lattice-ledger-install-db --remote --file backup.sql
 
 ## Rollback
 
-Roll the Worker back to the previous Cloudflare deployment. Leave D1, KV, and R2 in place unless you intend to discard notebook data.
+Roll the Worker back to the previous Cloudflare deployment. Leave D1, KV, and R2 in place unless you intend to discard notebook data. Rollback restores Worker code only. It does not undo a schema migration.
 
 ```bash
 npx wrangler rollback
 ```
 
-If the rolled-back Worker cannot read the current schema, restore the D1 backup from before the upgrade, then roll the Worker back.
+If the rolled-back Worker cannot read the current schema, restore the D1 backup from before the upgrade, then roll the Worker back. A rollback cannot recover pages that were never backed up.
 
 ## Uninstall
 
