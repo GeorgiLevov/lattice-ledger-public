@@ -6,7 +6,7 @@ Lattice Ledger is a private, single-user writing workspace. This tree is a stand
 
 [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/GeorgiLevov/lattice-ledger-public/tree/master/install/cloudflare)
 
-Provider-side provisioning from a fresh account is unverified in this tree. Treat a Deploy button as a prepared link, not a proven one-click path.
+Open the Deploy to Cloudflare button, sign in, and let Cloudflare copy this tree into your account. The form asks for a Git account, resource names, and `SETUP_CLAIM_SECRET`. Enable R2 if Cloudflare asks for an R2 subscription. After deploy, open the `workers.dev` URL, enter the claim secret, and create a password.
 
 Read `LICENSE`, `NOTICE`, `THIRD_PARTY.md`, and `SOURCE.md` before you install. Lattice Ledger is proprietary software with free redistribution.
 
