@@ -43,7 +43,7 @@ input[type=password]{width:100%;margin:6px 0 18px}footer{display:flex;gap:12px;f
 button[value=approve]{background:#2856d8;color:white;border-color:#2856d8}button:hover{filter:brightness(.93)}[role=alert]{color:#ad2335}
 .choice{display:flex;gap:8px;align-items:flex-start;margin:8px 0;font-weight:500}
 </style></head>
-<body><main><header><img src="/logo-light.svg" width="32" height="32" alt="">Lattice Ledger</header>
+<body><main><header><img src="/logo-light.png" width="32" height="32" alt="">Lattice Ledger</header>
 ${body}</main></body></html>`, { status, headers });
 }
 

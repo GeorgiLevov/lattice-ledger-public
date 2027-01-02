@@ -20,8 +20,8 @@ function Bone(props: { className: string }) {
 function BrandLogo() {
   return (
     <>
-      <img className="brand-logo brand-logo-light" src="/logo-light.svg" alt="" width={28} height={28} />
-      <img className="brand-logo brand-logo-dark" src="/logo-dark.svg" alt="" width={28} height={28} />
+      <img className="brand-logo brand-logo-light" src="/logo-light.png" alt="" width={28} height={28} />
+      <img className="brand-logo brand-logo-dark" src="/logo-dark.png" alt="" width={28} height={28} />
     </>
   );
 }

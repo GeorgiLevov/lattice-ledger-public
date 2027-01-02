@@ -2886,8 +2886,8 @@ export default function App() {
 function BrandLogo(props: { size: number }) {
   return (
     <>
-      <img className="brand-logo brand-logo-light" src="/logo-light.svg" alt="" width={props.size} height={props.size} />
-      <img className="brand-logo brand-logo-dark" src="/logo-dark.svg" alt="" width={props.size} height={props.size} />
+      <img className="brand-logo brand-logo-light" src="/logo-light.png" alt="" width={props.size} height={props.size} />
+      <img className="brand-logo brand-logo-dark" src="/logo-dark.png" alt="" width={props.size} height={props.size} />
     </>
   );
 }
