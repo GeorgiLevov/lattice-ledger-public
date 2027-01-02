@@ -74,7 +74,8 @@ export function PageSkeleton(props: { bones: boolean; phase: LoadPhase; step: st
             <>
               <Bone className="boot-bone-icon" />
               <Bone className="boot-bone-icon" />
-              <Bone className="boot-bone-ai" />
+              {/* <Bone className="boot-bone-ai" /> */}
+              <span />
               <Bone className="boot-bone-icon" />
               <Bone className="boot-bone-icon" />
             </>

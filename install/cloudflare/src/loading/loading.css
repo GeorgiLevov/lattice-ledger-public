@@ -68,12 +68,14 @@
   border-radius: 4px;
 }
 
+/*
 .boot-bone-ai {
   width: min(42cqi, 360px, 100% - 8px);
   height: 44px;
   border-radius: 30px;
   background: color-mix(in oklch, var(--accent) 5%, var(--editor));
 }
+*/
 
 .boot-stage {
   position: relative;

@@ -598,6 +598,7 @@ input.title-input {
 }
 
 .page-toolbar .page-menu-btn { grid-column: 5; }
+/*
 .page-toolbar .ai-placeholder {
   width: min(42cqi, 360px, 100% - 8px);
   height: 44px;
@@ -616,9 +617,10 @@ input.title-input {
 @container (max-width: 282px) {
   .ai-placeholder span { display: none; }
 }
+*/
 @media (max-width: 259px) {
   .page-toolbar { grid-template-columns: repeat(4, 1fr); }
-  .page-toolbar .ai-placeholder { grid-area: 2 / 1 / 3 / -1; }
+  /* .page-toolbar .ai-placeholder { grid-area: 2 / 1 / 3 / -1; } */
   .page-toolbar .page-menu-btn { grid-column: 4; }
 }
 

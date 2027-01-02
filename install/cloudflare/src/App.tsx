@@ -14,6 +14,7 @@ import { clearCachedVisits, clearPlacePointers, clearPointers, readCachedVisit, 
 import { useResume, type RestoreJob } from "./useResume";
 import { useSentence } from "./sentence";
 import { readPreferences, storePreferences } from "./preferences";
+import { isFolderOpen, storeFolderOpen } from "./folderOpen";
 import { SettingsDialog } from "./SettingsDialog";
 import { notebookSaveState, settleNotebookSaves } from "./archive/backupGate";
 import { createPortal } from "react-dom";
@@ -2482,9 +2483,11 @@ export default function App() {
           >
             <RotateCw size={16} aria-hidden="true" />
           </button>
+          {/*
           <button type="button" className="ai-placeholder" disabled aria-label="AI placeholder, coming soon">
             AI<span> · Soon</span>
           </button>
+          */}
           <button type="button" className="ghost icon-btn navigate-btn" aria-label="Navigate"
             disabled={!editor || !document || restoring} aria-haspopup="dialog" aria-expanded={navigateOpen}
             onClick={() => setNavigateOpen(true)}>
@@ -3329,9 +3332,12 @@ function TreeRows({ folder, ...props }: TreeProps & { folder: Folder | null }) {
 }
 
 function FolderNode(props: TreeProps & { folder: Folder }) {
-  const [open, setOpen] = useState(true);
+  const [open, setOpen] = useState(() => isFolderOpen(props.folder.id));
   useLayoutEffect(() => {
-    if (props.reveal?.has(props.folder.id)) setOpen(true);
+    if (props.reveal?.has(props.folder.id)) {
+      setOpen(true);
+      storeFolderOpen(props.folder.id, true);
+    }
   }, [props.reveal, props.folder.id]);
   const [menu, setMenu] = useState<{ top: number; left: number; mobile: boolean } | null>(null);
   const rowRef = useRef<HTMLDivElement>(null);
@@ -3440,7 +3446,11 @@ function FolderNode(props: TreeProps & { folder: Folder }) {
               longPressed.current = false;
               return;
             }
-            setOpen((value) => !value);
+            setOpen((value) => {
+              const next = !value;
+              storeFolderOpen(props.folder.id, next);
+              return next;
+            });
           }}
         >
           {open ? <ChevronDown size={20} aria-hidden="true" /> : <ChevronRight size={20} aria-hidden="true" />}
