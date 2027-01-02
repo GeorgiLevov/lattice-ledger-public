@@ -1,7 +1,4 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="logo-dark.svg">
-  <img src="logo-light.svg" width="64" height="64" alt="">
-</picture>
+![Lattice Ledger](banner.jpg)
 
 # Lattice Ledger
 
