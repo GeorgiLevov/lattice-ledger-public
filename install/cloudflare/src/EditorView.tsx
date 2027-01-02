@@ -60,6 +60,11 @@ function openEditorLink(href: string) {
 }
 
 let suppressLinkClick = false;
+let lastLinkPointer = "mouse";
+
+function desktopLinkEdit() {
+  return lastLinkPointer === "mouse";
+}
 
 type PageTarget = Pick<DocumentSummary, "id" | "title">;
 type Picker = {
@@ -300,6 +305,12 @@ function EditorViewReady({
   shortcutsEnabled = true,
 }: EditorViewProps) {
   const [picker, setPicker] = useState<Picker | null>(null);
+  const [pageLinkBar, setPageLinkBar] = useState<{
+    anchor: HTMLAnchorElement;
+    documentId: string;
+    pos: number;
+  } | null>(null);
+  const pageLinkHide = useRef(0);
   const [recentLink, setRecentLink] = useState<PageTarget | null>(null);
   const creating = useRef(false);
   const busyCount = useRef(0);
@@ -340,7 +351,7 @@ function EditorViewReady({
         const href = anchor?.getAttribute("href");
         if (!href) return false;
         event.preventDefault();
-        openEditorLink(href);
+        if (!desktopLinkEdit() || pageIdFromHref(href)) openEditorLink(href);
         return true;
       },
     },
@@ -433,6 +444,7 @@ function EditorViewReady({
       timer = 0;
     };
     const onPointerDown = (event: PointerEvent) => {
+      lastLinkPointer = event.pointerType || "mouse";
       if (event.pointerType === "mouse") return;
       const anchor = event.target instanceof Element ? event.target.closest("a") : null;
       if (!anchor || !root.contains(anchor)) return;
@@ -471,6 +483,62 @@ function EditorViewReady({
       root.removeEventListener("pointercancel", onPointerEnd);
       root.removeEventListener("click", onClickCapture, true);
       root.removeEventListener("contextmenu", onContextMenu);
+    };
+  }, [editor]);
+
+  useEffect(() => {
+    const root = editor.prosemirrorView.dom;
+    let showTimer = 0;
+    const clearHide = () => {
+      window.clearTimeout(pageLinkHide.current);
+      pageLinkHide.current = 0;
+    };
+    const clearTimers = () => {
+      window.clearTimeout(showTimer);
+      clearHide();
+      showTimer = 0;
+    };
+    const pageAnchor = (target: EventTarget | null) =>
+      target instanceof Element ? target.closest<HTMLAnchorElement>("a.page-link") : null;
+    const showFor = (anchor: HTMLAnchorElement) => {
+      const href = anchor.getAttribute("href") ?? "";
+      const documentId = pageIdFromHref(href);
+      if (!documentId || !root.contains(anchor)) return;
+      const pos = editor.prosemirrorView.posAtDOM(anchor, 0);
+      setPageLinkBar({ anchor, documentId, pos });
+    };
+    const onMouseOver = (event: MouseEvent) => {
+      const anchor = pageAnchor(event.target);
+      if (!anchor || !root.contains(anchor)) return;
+      clearHide();
+      window.clearTimeout(showTimer);
+      showTimer = window.setTimeout(() => showFor(anchor), 250);
+    };
+    const onMouseOut = (event: MouseEvent) => {
+      const next = event.relatedTarget;
+      if (next instanceof Element && (next.closest("a.page-link") || next.closest(".page-link-toolbar"))) return;
+      window.clearTimeout(showTimer);
+      showTimer = 0;
+      pageLinkHide.current = window.setTimeout(() => setPageLinkBar(null), 250);
+    };
+    const onSelection = () => {
+      const { selection } = editor.prosemirrorState;
+      const node = selection.empty ? null : editor.prosemirrorState.doc.nodeAt(selection.from);
+      if (node?.type.name !== "pageLink") return;
+      const dom = editor.prosemirrorView.nodeDOM(selection.from);
+      const anchor = dom instanceof HTMLAnchorElement && dom.classList.contains("page-link")
+        ? dom
+        : dom instanceof Element ? dom.querySelector<HTMLAnchorElement>("a.page-link") : null;
+      if (anchor) showFor(anchor);
+    };
+    root.addEventListener("mouseover", onMouseOver);
+    root.addEventListener("mouseout", onMouseOut);
+    const stopSelection = editor.onSelectionChange(onSelection);
+    return () => {
+      clearTimers();
+      root.removeEventListener("mouseover", onMouseOver);
+      root.removeEventListener("mouseout", onMouseOut);
+      stopSelection();
     };
   }, [editor]);
 
@@ -733,6 +801,53 @@ function EditorViewReady({
       </BlockNoteView>
       </LinkContext.Provider>
       <CodeCopyButtons editor={editor} />
+      {pageLinkBar ? (
+        <div
+          className="bn-toolbar bn-link-toolbar page-link-toolbar"
+          style={{
+            position: "fixed",
+            top: Math.max(8, pageLinkBar.anchor.getBoundingClientRect().top - 48),
+            left: pageLinkBar.anchor.getBoundingClientRect().left,
+            zIndex: 50,
+          }}
+          onMouseEnter={() => {
+            window.clearTimeout(pageLinkHide.current);
+            pageLinkHide.current = 0;
+          }}
+          onMouseLeave={() => setPageLinkBar(null)}
+        >
+          <button type="button" className="bn-toolbar-button" onClick={() => {
+            window.dispatchEvent(new CustomEvent("inkwell:open-document", { detail: pageLinkBar.documentId }));
+            setPageLinkBar(null);
+          }}>Open</button>
+          <button type="button" className="bn-toolbar-button" onClick={() => {
+            const { pos } = pageLinkBar;
+            setPageLinkBar(null);
+            setPicker({
+              mode: "link",
+              relink: target => {
+                const node = editor.prosemirrorState.doc.nodeAt(pos);
+                if (!node || node.type.name !== "pageLink") return;
+                editor.prosemirrorView.dispatch(editor.prosemirrorState.tr.setNodeMarkup(pos, undefined, {
+                  ...node.attrs,
+                  documentId: target.id,
+                  title: node.attrs.labelMode === "auto" ? target.title : node.attrs.title,
+                }));
+              },
+            });
+          }}>Change</button>
+          <button type="button" className="bn-toolbar-button" onClick={() => {
+            const node = editor.prosemirrorState.doc.nodeAt(pageLinkBar.pos);
+            if (node?.type.name === "pageLink") {
+              editor.prosemirrorView.dispatch(
+                editor.prosemirrorState.tr.delete(pageLinkBar.pos, pageLinkBar.pos + node.nodeSize),
+              );
+            }
+            setPageLinkBar(null);
+            editor.focus();
+          }}>Remove</button>
+        </div>
+      ) : null}
       {picker ? (
         <PagePicker
           picker={picker}

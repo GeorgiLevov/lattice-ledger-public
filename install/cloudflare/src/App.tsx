@@ -3039,17 +3039,6 @@ function Sidebar(props: {
             <span role="tooltip">Settings</span>
           </button>
         </div>
-        {props.workspace && !empty && <div className="sidebar-select">
-          <button type="button" className="ghost" aria-pressed={selecting}
-            onClick={() => {
-              if (selecting) selection.clear();
-              setSelecting(value => !value);
-            }}>{selecting ? "Done" : "Select"}</button>
-          {selection.selected.size > 0 && <>
-            <span role="status">{selection.selected.size} selected</span>
-            <button type="button" onClick={() => setArranging(selectedIds)}>Move</button>
-          </>}
-        </div>}
         <nav
           aria-label="Pages and folders"
           ref={selection.ref}
@@ -3084,6 +3073,17 @@ function Sidebar(props: {
             />
           )}
         </nav>
+        {props.workspace && !empty && <div className="sidebar-select">
+          <button type="button" className="ghost" aria-pressed={selecting}
+            onClick={() => {
+              if (selecting) selection.clear();
+              setSelecting(value => !value);
+            }}>{selecting ? "Done" : "Select"}</button>
+          {selection.selected.size > 0 && <>
+            <span role="status">{selection.selected.size} selected</span>
+            <button type="button" onClick={() => setArranging(selectedIds)}>Move</button>
+          </>}
+        </div>}
         {notice && <div className="sidebar-notice" role="status">
           <span>{notice.text}</span>
           {notice.canUndo && undo && <button type="button" className="ghost" onClick={undoMove}>Undo</button>}

@@ -137,22 +137,15 @@ function swallowReleaseClick() {
 }
 
 function trackPress(tree: HTMLElement, down: PointerEvent, button: HTMLElement,
-  onMove: SelectionOptions["onMove"], onLongPress: () => void) {
+  onMove: SelectionOptions["onMove"]) {
   const source = button.closest<HTMLElement>(".doc-row, .folder-node")!;
   const touch = down.pointerType === "touch";
   const handlers = new AbortController();
   const options = { signal: handlers.signal, capture: true };
   let drag: ReturnType<typeof startDrag> | undefined;
-  const timer = touch && source.dataset.pageId ? window.setTimeout(() => {
-    finish();
-    if (!tree.contains(source)) return;
-    swallowReleaseClick();
-    onLongPress();
-  }, 450) : undefined;
 
   function finish(up?: PointerEvent) {
     if (handlers.signal.aborted) return;
-    window.clearTimeout(timer);
     handlers.abort();
     const move = drag?.finish(up);
     if (drag && button.hasPointerCapture(down.pointerId)) button.releasePointerCapture(down.pointerId);
@@ -165,7 +158,6 @@ function trackPress(tree: HTMLElement, down: PointerEvent, button: HTMLElement,
       const dx = Math.abs(event.clientX - down.clientX);
       const dy = Math.abs(event.clientY - down.clientY);
       if (Math.hypot(dx, dy) < (touch ? 10 : 5)) return;
-      window.clearTimeout(timer);
       // On touch, a horizontal start reserves vertical swipes for scrolling.
       if (touch && (dy > dx || event.timeStamp - down.timeStamp > 420)) return finish();
       if (!button.isConnected) return finish();
@@ -217,7 +209,6 @@ export function useSidebarSelection(options: SelectionOptions) {
     const { signal } = events;
     let cancel: (() => void) | undefined;
     let touch = false;
-    let held = false;
 
     const page = (event: Event) => event.target instanceof Element
       ? event.target.closest<HTMLElement>(".doc-row") : null;
@@ -259,16 +250,12 @@ export function useSidebarSelection(options: SelectionOptions) {
     }
 
     tree.addEventListener("pointerdown", event => {
-      held = false;
       if (event.button !== 0 || !event.isPrimary || !(event.target instanceof Element)) return;
       const button = event.target.closest<HTMLElement>(".doc-row, .folder-toggle");
       if (!button) return;
       cancel?.();
       touch = event.pointerType === "touch";
-      cancel = trackPress(tree, event, button, (move, ids) => latest.current.onMove(move, ids), () => {
-        held = true;
-        arrange(button);
-      });
+      cancel = trackPress(tree, event, button, (move, ids) => latest.current.onMove(move, ids));
     }, { signal });
 
     tree.addEventListener("click", event => {
@@ -288,10 +275,9 @@ export function useSidebarSelection(options: SelectionOptions) {
       if (!row) return;
       consume(event);
       cancel?.();
-      if (!held) {
-        swallowReleaseClick();
-        arrange(row);
-      }
+      if (touch) return;
+      swallowReleaseClick();
+      arrange(row);
     }, { signal });
 
     tree.addEventListener("keydown", event => {

@@ -211,13 +211,17 @@ textarea::placeholder {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 0 16px;
+  padding: 8px 16px 0;
   min-height: 36px;
+  border-top: 1px solid var(--line);
   color: var(--muted);
   font: 450 .825rem/1.4 var(--sans);
 }
 .sidebar-select .ghost, .sidebar-select button { min-height: 36px; padding: 4px 10px; }
 .sidebar-select span { margin-left: auto; }
+.sidebar:has(.sidebar-select) .sidebar-notice {
+  inset: auto 10px calc(52px + env(safe-area-inset-bottom));
+}
 .sidebar-brand,
 .sidebar-actions {
   padding-inline: 16px;
@@ -695,6 +699,14 @@ input.title-input {
   color: var(--link-ink);
   text-decoration: none;
   border-bottom: 1px solid currentColor;
+}
+.page-link-toolbar {
+  display: flex;
+  gap: 4px;
+}
+.page-link-toolbar .bn-toolbar-button {
+  min-width: auto;
+  padding-inline: 10px;
 }
 
 .empty-state {
@@ -1355,6 +1367,10 @@ input.title-input {
   .sidebar-brand { gap: 8px; font-size: 0.95rem; }
   .drawer-close { margin-left: auto; display: grid; place-items: center; width: 44px; padding: 0; }
   .sidebar-actions .icon-btn { min-height: 44px; }
+  .sidebar-select .ghost, .sidebar-select button { min-height: 44px; }
+  .sidebar:has(.sidebar-select) .sidebar-notice {
+    inset: auto 10px calc(60px + env(safe-area-inset-bottom));
+  }
   .tree { min-height: 5rem; }
   .topbar { padding-top: calc(10px + env(safe-area-inset-top)); }
   .theme-toggle button {
